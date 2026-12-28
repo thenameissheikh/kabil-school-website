@@ -17,7 +17,7 @@ if (menuButton && navLinks) {
     if (event.key === 'Escape') closeMenu();
   });
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 850) closeMenu();
+    if (window.innerWidth > 1000) closeMenu();
   });
 }
 document.querySelector('#year').textContent = new Date().getFullYear();
