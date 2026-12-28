@@ -188,3 +188,17 @@
 @media(max-width:560px){.hero-copy{padding:55px 0}.facilities-grid{grid-template-columns:1fr}.facilities-grid article{min-height:0;padding:25px}.facilities-grid h3{margin-top:16px}}
 /* Six facilities in a balanced grid. */
 @media(min-width:851px){.facilities-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Gentle school-themed decoration. */
+.school-doodles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.doodle{position:absolute;display:block;opacity:.65;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18));animation:doodle-float 4.5s ease-in-out infinite}
+.doodle svg{display:block;width:100%;height:100%}
+.doodle-star{right:12%;top:17%;font-size:42px;color:#f5d886;animation-delay:-.7s}
+.doodle-book{right:7%;top:43%;width:58px;height:58px;color:#d3e8d4;animation-delay:-1.8s}
+.doodle-pencil{right:22%;bottom:14%;width:52px;height:52px;color:#f2ca7c;animation-delay:-2.5s}
+.doodle-sparkle{right:34%;top:21%;font-size:30px;color:#e0c3ef;animation-delay:-3.2s}
+.facility-symbol{transition:transform .25s ease}
+.facilities-grid article:hover .facility-symbol{transform:rotate(-8deg) scale(1.08)}
+@keyframes doodle-float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+@media(max-width:850px){.doodle-star{right:8%;top:12%;font-size:32px}.doodle-book{right:7%;top:33%;width:43px;height:43px;opacity:.45}.doodle-pencil{right:8%;bottom:10%;width:40px;height:40px;opacity:.45}.doodle-sparkle{right:23%;top:24%;font-size:24px;opacity:.45}}
+@media(max-width:560px){.doodle-book{top:24%;right:5%;width:34px;height:34px;opacity:.3}.doodle-star{right:5%;top:10%;opacity:.4}.doodle-pencil{right:5%;bottom:6%;opacity:.3}.doodle-sparkle{display:none}}
+@media(prefers-reduced-motion:reduce){.doodle{animation:none}.facility-symbol{transition:none}.facilities-grid article:hover .facility-symbol{transform:none}}
