@@ -137,3 +137,30 @@
 @keyframes kabil-hop{0%,55%,100%{translate:0 0} 12%{translate:0 -10px} 24%{translate:0 0} 32%{translate:0 -4px} 42%{translate:0 0}}
 @media(max-width:560px){.hero-school-type{font-size:clamp(18px,5.5vw,25px);margin-bottom:18px}.hero-school-name{margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){.hero-school-name span{animation:none!important;translate:none}}
+/* Admissions, family information, and quick contact. */
+.admission-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.admission-steps article{background:#e9eee3;padding:30px;min-height:210px}
+.admission-steps article:nth-child(2){background:#f2e8d4}
+.admission-steps article:nth-child(3){background:#deebe5}
+.admission-number{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--forest);color:#fff;font-size:12px;font-weight:700}
+.admission-steps h3{font:500 23px Georgia,serif;margin:23px 0 10px}
+.admission-steps p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}
+.admission-action{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:30px}
+.admission-action p{font:italic 18px Georgia,serif;color:var(--muted)}
+.admission-action p span{display:inline-block;color:#be9442;animation:notice-sway 4s ease-in-out infinite}
+.school-notice{padding:85px 0;background:var(--forest);color:#fff}
+.notice-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:10%}
+.notice-inner h2{font-size:clamp(40px,4.3vw,64px);line-height:1.12;margin:0}
+.notice-inner h2 em{color:#e5bf74}
+.notice-card{display:flex;gap:22px;align-items:flex-start;padding:32px;background:#f7f6ed;color:var(--ink)}
+.notice-symbol{font-size:30px;color:#bb923d;line-height:1}
+.notice-label{font-size:10px;font-weight:700;letter-spacing:.14em;color:#6f8171}
+.notice-card h3{font:500 23px Georgia,serif;margin:12px 0}
+.notice-card p{font-size:13px;line-height:1.7;color:var(--muted)}
+.notice-card a{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;border-bottom:1px solid #a5b9a5;padding-bottom:8px}
+.mobile-contact{display:none}
+@keyframes notice-sway{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+@media(max-width:1000px) and (min-width:851px){.nav-links{gap:12px;font-size:12px}}
+@media(max-width:850px){.notice-inner{grid-template-columns:1fr;gap:30px}.school-notice{padding:75px 0}}
+@media(max-width:700px){.admission-steps{grid-template-columns:1fr}.admission-steps article{min-height:0}.admission-action{align-items:flex-start;flex-direction:column}.mobile-contact{position:fixed;z-index:45;bottom:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fafaf5;box-shadow:0 -4px 22px rgba(16,46,39,.15)}.mobile-contact a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;background:var(--forest);color:#fff;font-size:13px;font-weight:700}.mobile-contact a:last-child{background:#287c55}.mobile-contact span{font-size:18px}body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}html{scroll-padding-bottom:80px}}
+@media(prefers-reduced-motion:reduce){.admission-action p span{animation:none}}
