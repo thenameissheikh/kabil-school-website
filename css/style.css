@@ -168,3 +168,5 @@
 .contact-details>div:nth-child(2){grid-column:1/-1}
 .contact-details .contact-inline{overflow-wrap:anywhere}
 @media(max-width:560px){.contact-details>div:nth-child(2){grid-column:auto}}
+/* Keep the photo caption clear of the overlapping badge on small screens. */
+@media(max-width:560px){.about-visual{padding-bottom:45px}.about-visual .image-caption{bottom:3px}.about-visual .image-label{bottom:16px}}
