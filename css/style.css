@@ -202,3 +202,131 @@
 @media(max-width:850px){.doodle-star{right:8%;top:12%;font-size:32px}.doodle-book{right:7%;top:33%;width:43px;height:43px;opacity:.45}.doodle-pencil{right:8%;bottom:10%;width:40px;height:40px;opacity:.45}.doodle-sparkle{right:23%;top:24%;font-size:24px;opacity:.45}}
 @media(max-width:560px){.doodle-book{top:24%;right:5%;width:34px;height:34px;opacity:.3}.doodle-star{right:5%;top:10%;opacity:.4}.doodle-pencil{right:5%;bottom:6%;opacity:.3}.doodle-sparkle{display:none}}
 @media(prefers-reduced-motion:reduce){.doodle{animation:none}.facility-symbol{transition:none}.facilities-grid article:hover .facility-symbol{transform:none}}
+/* A quieter, more considered presentation. */
+:root{--cream:#f8f8f1;--forest:#153d33;--muted:#68766d}
+.wrap{width:min(1260px,calc(100% - 64px))}
+.nav{height:82px}
+.hero,.hero-inner{min-height:650px}
+.hero-copy{max-width:700px;padding:90px 0}
+.hero h1{max-width:690px}
+.hero-title-line{font-size:clamp(40px,4.3vw,64px);line-height:1.15}
+.hero-lead{font-size:16px;max-width:390px}
+.doodle{opacity:.35}
+.section{padding-top:115px;padding-bottom:115px}
+.about{gap:9%}
+.about-visual img{border-radius:3px}
+.about-copy>p:not(.eyebrow){max-width:510px}
+.academics{border-top:1px solid var(--line)}
+.learning-grid{gap:1px;background:#dbe3d9;border:1px solid #dbe3d9}
+.learning-card{min-height:260px}
+.facilities-section{background:#eef2e9}
+.facilities-grid article{padding:34px}
+.admissions .section-head>p{max-width:310px}
+.admission-steps{gap:1px;background:#dbe3d9;border:1px solid #dbe3d9}
+.admission-steps article{background:#f4f6ee!important;min-height:190px}
+.enquiry-section{background:#eeede3}
+.footer-main{gap:40px}
+@media(max-width:850px){.wrap{width:calc(100% - 40px)}.nav{height:72px}.section{padding-top:80px;padding-bottom:80px}.hero,.hero-inner{min-height:590px}.hero-copy{padding:65px 0}}
+@media(max-width:560px){.wrap{width:calc(100% - 32px)}.hero-title-line{font-size:clamp(34px,9vw,46px)}.hero-copy{padding:50px 0}.learning-card{min-height:210px}}
+/* Clear facilities section with a more distinct visual hierarchy. */
+.facilities-section{background:#143d33;color:#fff;padding:110px 0}
+.facilities-heading{align-items:end;margin-bottom:48px}
+.facilities-heading .eyebrow{color:#c5d5c5}
+.facilities-heading h2{color:#fff}
+.facilities-heading h2 em{color:#e7c17a}
+.facilities-heading>p{color:#cbd9cb}
+.facilities-grid{gap:16px;background:transparent;border:0}
+.facilities-grid article{background:#fbfbf4;color:var(--ink);border-radius:4px;padding:32px;min-height:195px}
+.facility-symbol{background:#e6eee2;color:#24523f;width:46px;height:46px}
+.facilities-grid h3{font-size:22px;margin:22px 0 9px}
+.facilities-grid p{font-size:13px}
+@media(max-width:850px){.facilities-section{padding:80px 0}}
+@media(max-width:560px){.facilities-grid{gap:10px}.facilities-grid article{min-height:0;padding:24px}.facilities-grid h3{margin:16px 0 8px}}
+/* Refined school identity and restrained motion. */
+:root{--forest:#143f35;--deep:#0d3028;--cream:#f8f8f1;--gold:#e7bd69}
+.header{background:rgba(250,251,245,.97);box-shadow:0 1px 0 rgba(20,63,53,.09)}
+.nav{height:88px}
+.nav-links>a:not(.nav-fees){position:relative}
+.nav-links>a:not(.nav-fees)::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;background:#c69b4e;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav-links>a:not(.nav-fees):hover::after,.nav-links>a:not(.nav-fees):focus-visible::after{transform:scaleX(1)}
+.nav-fees,.button{border-radius:4px}
+.nav-fees{transition:background .25s ease,transform .25s ease}
+.nav-fees:hover{background:#235648;transform:translateY(-2px)}
+.hero-photo{background:linear-gradient(90deg,rgba(8,36,29,.97) 0%,rgba(12,46,37,.88) 38%,rgba(14,44,34,.3) 100%),url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1800&q=85') center 48%/cover}
+.hero-copy{position:relative;z-index:1}
+.hero-foundation{font-size:clamp(13px,1.15vw,15px);letter-spacing:.06em;color:#e6eddf}
+.hero-title-line{letter-spacing:-.05em}
+.hero-lead{color:#e4ece4}
+.hero-actions .button{box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.about-visual img{box-shadow:0 20px 45px rgba(24,60,43,.12)}
+.image-label{box-shadow:0 12px 30px rgba(24,60,43,.12)}
+.section-head h2,.about-copy h2,.facilities-heading h2,.enquiry-inner h2{letter-spacing:-.045em}
+.learning-grid,.admission-steps{gap:16px;background:transparent;border:0}
+.learning-card,.admission-steps article{border-radius:6px}
+.learning-card{box-shadow:0 8px 30px rgba(25,62,46,.04)}
+.facilities-grid article{border:1px solid rgba(255,255,255,.4);box-shadow:0 12px 28px rgba(7,29,21,.08);transition:transform .25s ease,box-shadow .25s ease}
+.facilities-grid article:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(7,29,21,.14)}
+.enquiry-form{border-radius:6px;box-shadow:0 18px 55px rgba(27,55,39,.09)}
+.enquiry-option{border-radius:4px}
+.contact{background:#143d33}
+.hero-copy{animation:hero-arrive .75s ease-out both}
+@keyframes hero-arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.nav{height:72px}.nav-links>a:not(.nav-fees)::after{display:none}}
+@media(max-width:560px){.hero-title-line{font-size:clamp(34px,9vw,46px)}.facilities-grid article:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero-copy{animation:none}.facilities-grid article,.nav-fees{transition:none}.facilities-grid article:hover,.nav-fees:hover{transform:none}}
+/* A more expressive visual system, with native accessible interactions. */
+.reading-progress{position:absolute;left:0;bottom:0;width:100%;height:2px;background:#dbb36a;transform:scaleX(0);transform-origin:left;pointer-events:none}
+.hero{isolation:isolate}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:100px;background:linear-gradient(transparent,rgba(9,38,31,.28));pointer-events:none}
+.hero-inner{z-index:1}
+.hero-foundation{border-left-color:#e8c277}
+.learning-card,.admission-steps article{border:1px solid rgba(35,76,56,.08)}
+.learning-card{transition:transform .25s ease,box-shadow .25s ease}
+.learning-card:hover{box-shadow:0 18px 35px rgba(20,63,53,.12)}
+.facilities-grid article{position:relative;overflow:hidden}
+.facilities-grid article::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:#dfbd77;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.facilities-grid article:hover::after,.facilities-grid article:focus-within::after{transform:scaleX(1)}
+.faq-section{padding:110px 0;background:#f8f8f1}
+.faq-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10%;align-items:start}
+.faq-layout>div{min-width:0}
+.faq-layout h2{font-size:clamp(40px,4.2vw,62px);line-height:1.13;margin:0 0 20px}
+.faq-layout>div:first-child>p:not(.eyebrow){color:var(--muted);line-height:1.8;font-size:15px;max-width:360px;margin-bottom:25px}
+.faq-list{border-top:1px solid #d6ded5}
+.faq-list details{border-bottom:1px solid #d6ded5}
+.faq-list summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;font-weight:700;font-size:15px}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary span{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:#e8eee4;font-size:21px;font-weight:400;transition:transform .2s ease}
+.faq-list details[open] summary span{transform:rotate(45deg)}
+.faq-list details p{color:var(--muted);font-size:14px;line-height:1.8;margin:0;padding:0 45px 24px 0}
+.faq-list summary:focus-visible{outline:3px solid #dc9e2e;outline-offset:3px}
+@media(max-width:850px){.faq-section{padding:80px 0}.faq-layout{grid-template-columns:1fr;gap:35px}}
+@media(max-width:560px){.faq-layout h2{font-size:40px}.faq-list summary{font-size:14px;padding:19px 0}.faq-list details p{padding-right:0}}
+@media(prefers-reduced-motion:reduce){.learning-card,.facilities-grid article::after,.faq-list summary span{transition:none}}
+/* Cinematic, progressively enhanced motion. */
+.hero{--pointer-x:75%;--pointer-y:30%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 440px 320px at var(--pointer-x) var(--pointer-y),rgba(220,190,118,.13),transparent 72%);opacity:.8;transition:opacity .3s}
+.hero-inner{z-index:2}
+.hero-school-type{animation:subtitle-reveal .8s .15s both}
+.hero-title-line{animation:subtitle-reveal .9s .25s both}
+.hero-lead,.hero-actions{animation:subtitle-reveal .9s .35s both}
+@keyframes subtitle-reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes section-arrive{from{opacity:.35;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.motion-arrive{animation:section-arrive .7s cubic-bezier(.2,.65,.25,1) both}
+.motion-arrive:nth-child(2){animation-delay:.06s}
+.motion-arrive:nth-child(3){animation-delay:.12s}
+.motion-arrive:nth-child(4){animation-delay:.18s}
+.motion-arrive:nth-child(5){animation-delay:.24s}
+.motion-arrive:nth-child(6){animation-delay:.3s}
+.header{transition:box-shadow .25s ease,background .25s ease}
+.header.is-scrolled{box-shadow:0 6px 26px rgba(13,48,40,.12)}
+.button,.enquiry-option{transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease}
+.button:hover,.button:focus-visible{box-shadow:0 10px 24px rgba(13,48,40,.16)}
+.about-visual{overflow:visible}
+.about-visual img{transition:transform .65s cubic-bezier(.2,.65,.25,1),box-shadow .35s ease}
+@media(hover:hover) and (pointer:fine){.about-visual:hover img{transform:scale(1.025)}.learning-card:hover{transform:translateY(-5px)}}
+.facility-symbol{transition:transform .3s ease,background-color .3s ease}
+.facilities-grid article:hover .facility-symbol{background:#d9e7d6}
+.enquiry-form-grid input,.enquiry-form-grid select,.enquiry-form-grid textarea{transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+.enquiry-form-grid input:focus,.enquiry-form-grid select:focus,.enquiry-form-grid textarea:focus{border-color:#59866b;background:#fff;box-shadow:0 0 0 3px rgba(89,134,107,.14)}
+@media(max-width:850px){.nav-links{display:flex;visibility:hidden;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility .22s}.nav-links.open{visibility:visible;opacity:1;transform:translateY(0);pointer-events:auto}.menu-toggle span:not(.sr-only){transition:transform .22s ease}.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}.menu-toggle[aria-expanded="true"] span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}}
+@media(prefers-reduced-motion:reduce){.motion-arrive,.hero-school-type,.hero-title-line,.hero-lead,.hero-actions{animation:none!important}.hero::before{display:none}.about-visual img,.button,.enquiry-option,.header,.facility-symbol,.nav-links,.menu-toggle span{transition:none!important}.about-visual:hover img,.learning-card:hover{transform:none}}

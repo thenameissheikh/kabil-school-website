@@ -58,3 +58,60 @@ if (enquiryForm) {
     }
   });
 }
+const readingProgress = document.querySelector('.reading-progress');
+if (readingProgress) {
+  let scheduled = false;
+  const updateProgress = () => {
+    const available = document.documentElement.scrollHeight - window.innerHeight;
+    readingProgress.style.transform = 'scaleX(' + (available > 0 ? Math.min(1, Math.max(0, window.scrollY / available)) : 0) + ')';
+    scheduled = false;
+  };
+  const scheduleProgress = () => {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(updateProgress);
+    }
+  };
+  window.addEventListener('scroll', scheduleProgress, { passive: true });
+  window.addEventListener('resize', scheduleProgress);
+  scheduleProgress();
+}
+/* Motion is an enhancement: content stays visible when APIs or motion are unavailable. */
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const motionTargets = document.querySelectorAll('.section-head, .about-visual, .about-copy, .learning-card, .facilities-heading, .facilities-grid article, .admission-steps article, .faq-layout > div, .enquiry-inner > div, .enquiry-form, .contact-heading, .contact-details, .footer-main');
+if ('IntersectionObserver' in window && !motionPreference.matches) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('motion-arrive');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  motionTargets.forEach(element => revealObserver.observe(element));
+}
+const siteHeader = document.querySelector('.header');
+if (siteHeader) {
+  const updateHeader = () => siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  updateHeader();
+}
+const hero = document.querySelector('.hero');
+if (hero && !motionPreference.matches && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let framePending = false;
+  let pointerX = 75;
+  let pointerY = 30;
+  hero.addEventListener('pointermove', event => {
+    const bounds = hero.getBoundingClientRect();
+    pointerX = Math.max(0, Math.min(100, (event.clientX - bounds.left) / bounds.width * 100));
+    pointerY = Math.max(0, Math.min(100, (event.clientY - bounds.top) / bounds.height * 100));
+    if (!framePending) {
+      framePending = true;
+      requestAnimationFrame(() => {
+        hero.style.setProperty('--pointer-x', pointerX + '%');
+        hero.style.setProperty('--pointer-y', pointerY + '%');
+        framePending = false;
+      });
+    }
+  }, { passive: true });
+}
