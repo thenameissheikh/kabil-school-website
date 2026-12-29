@@ -330,21 +330,103 @@
 .enquiry-form-grid input:focus,.enquiry-form-grid select:focus,.enquiry-form-grid textarea:focus{border-color:#59866b;background:#fff;box-shadow:0 0 0 3px rgba(89,134,107,.14)}
 @media(max-width:1000px){.nav-links{display:flex;visibility:hidden;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility .22s}.nav-links.open{visibility:visible;opacity:1;transform:translateY(0);pointer-events:auto}.menu-toggle span:not(.sr-only){transition:transform .22s ease}.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}.menu-toggle[aria-expanded="true"] span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}}
 @media(prefers-reduced-motion:reduce){.motion-arrive,.hero-school-type,.hero-title-line,.hero-lead,.hero-actions{animation:none!important}.hero::before{display:none}.about-visual img,.button,.enquiry-option,.header,.facility-symbol,.nav-links,.menu-toggle span{transition:none!important}.about-visual:hover img,.learning-card:hover{transform:none}}
-/* A short, non-blocking book-opening welcome. */
-.book-intro{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:#123b31;pointer-events:none;animation:intro-exit 2.4s ease both}
-.book-intro-content{text-align:center;color:#f9efd5}
-.book-intro-content p{font-family:"Fredoka","Trebuchet MS",sans-serif;font-size:clamp(14px,2.5vw,19px);letter-spacing:.04em;margin:27px 0 0;animation:intro-caption 2.4s ease both}
-.intro-book{position:relative;width:150px;height:105px;margin:auto;perspective:600px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.2))}
-.intro-page{position:absolute;top:0;width:50%;height:100%;background:#f8edce;border:4px solid #e8bd6c}
-.intro-page-left{left:0;border-radius:12px 3px 3px 12px;transform-origin:right center;animation:open-left 1.2s cubic-bezier(.2,.7,.2,1) both}
-.intro-page-right{right:0;border-radius:3px 12px 12px 3px;transform-origin:left center;animation:open-right 1.2s cubic-bezier(.2,.7,.2,1) both}
-.intro-page::after{content:"";position:absolute;inset:25px 12px auto;height:3px;border-radius:3px;background:#d2c4a3;box-shadow:0 12px #d2c4a3,0 24px #d2c4a3}
-.intro-book-spine{position:absolute;left:calc(50% - 2px);top:5px;bottom:5px;width:4px;background:#d6a957;border-radius:4px}
-.intro-stars{display:flex;justify-content:center;align-items:center;gap:38px;color:#eacb7f;font-size:22px;margin-bottom:24px;animation:intro-sparkle 1.4s ease both}
-.intro-stars span:nth-child(2){font-size:30px;color:#c7e0c8}
-@keyframes open-left{from{transform:rotateY(82deg)}to{transform:rotateY(-12deg)}}
-@keyframes open-right{from{transform:rotateY(-82deg)}to{transform:rotateY(12deg)}}
-@keyframes intro-sparkle{from{opacity:0;transform:translateY(8px) scale(.8)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes intro-caption{0%,15%{opacity:0;transform:translateY(8px)}35%,75%{opacity:1;transform:translateY(0)}100%{opacity:0}}
-@keyframes intro-exit{0%,70%{opacity:1;visibility:visible}99%{opacity:0;visibility:visible}100%{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){.book-intro{display:none}}
+
+
+/* Photo-free school identity with custom illustrated details. */
+.hero-photo{background:radial-gradient(ellipse at 78% 26%,rgba(119,158,112,.28),transparent 38%),radial-gradient(ellipse at 83% 80%,rgba(220,179,99,.15),transparent 35%),linear-gradient(125deg,#0d3028,#17493a 65%,#244d3d)}
+.hero-photo::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(242,224,176,.13) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(90deg,transparent 25%,#000)}
+.learning-illustration{width:100%;height:520px;display:grid;place-items:center;background:linear-gradient(145deg,#eef3e8,#e3ebdd);overflow:hidden}
+.learning-illustration svg{width:min(90%,440px);height:auto;animation:illustration-float 6s ease-in-out infinite}
+.facility-symbol svg{width:23px;height:23px}
+@keyframes illustration-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(max-width:850px){.learning-illustration{height:420px}}
+@media(max-width:560px){.learning-illustration{height:350px}}
+@media(prefers-reduced-motion:reduce){.learning-illustration svg{animation:none}}
+/* A concise overview for families. */
+.school-highlights{background:#edf1e7;border-bottom:1px solid #dbe4d7}
+.highlights-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
+.highlights-inner>div{display:flex;align-items:center;gap:15px;padding:26px 28px;border-right:1px solid #d3dfd0;min-width:0}
+.highlights-inner>div:first-child{padding-left:0}
+.highlights-inner>div:last-child{border-right:0}
+.highlight-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:#dce8d9;color:#245345;font-size:19px}
+.highlights-inner strong,.highlights-inner small{display:block}
+.highlights-inner strong{font-size:14px;color:var(--ink)}
+.highlights-inner small{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.4}
+@media(max-width:700px){.highlights-inner{grid-template-columns:1fr}.highlights-inner>div,.highlights-inner>div:first-child{padding:16px 0;border-right:0;border-bottom:1px solid #d3dfd0}.highlights-inner>div:last-child{border-bottom:0}}
+/* A gentle learning constellation for the school identity. */
+.learning-orbit{position:absolute;z-index:1;right:8%;top:50%;width:clamp(220px,29vw,410px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;display:grid;place-items:center}
+.orbit-ring{position:absolute;border:1px solid rgba(237,218,171,.28);border-radius:50%;inset:5%}
+.orbit-ring-outer{animation:orbit-turn 30s linear infinite}
+.orbit-ring-outer::before,.orbit-ring-inner::before{content:"";position:absolute;width:8px;height:8px;background:#e7bf72;border-radius:50%;top:15%;left:15%;box-shadow:0 0 16px rgba(231,191,114,.6)}
+.orbit-ring-inner{inset:19%;border-color:rgba(215,232,211,.22);animation:orbit-turn 24s linear infinite reverse}
+.orbit-center{width:33%;aspect-ratio:1;display:grid;place-items:center;border:1px solid rgba(248,236,203,.45);border-radius:28%;background:rgba(247,247,232,.1);color:#f6e2ac;box-shadow:0 18px 50px rgba(0,0,0,.13);animation:orbit-breathe 5s ease-in-out infinite}
+.orbit-center svg{width:58%;height:58%}
+.orbit-dot{position:absolute;display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(246,229,190,.35);border-radius:50%;background:#295a48;color:#f6dfaa;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.orbit-dot-one{top:7%;right:15%;animation:orbit-breathe 4s ease-in-out infinite}
+.orbit-dot-two{left:4%;top:48%;animation:orbit-breathe 5s ease-in-out infinite reverse}
+.orbit-dot-three{right:12%;bottom:9%;animation:orbit-breathe 4.5s ease-in-out infinite}
+@keyframes orbit-turn{to{transform:rotate(360deg)}}
+@keyframes orbit-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:1000px){.learning-orbit{right:5%;width:clamp(180px,28vw,280px);opacity:.5}}
+@media(max-width:700px){.learning-orbit{right:-25px;top:30%;width:180px;opacity:.2}.orbit-dot{width:32px;height:32px}}
+@media(prefers-reduced-motion:reduce){.orbit-ring,.orbit-center,.orbit-dot{animation:none}}
+/* A softly blended school emblem within the orbit. */
+.orbit-center img{width:76%;height:76%;object-fit:cover;border-radius:50%;opacity:.82;filter:blur(.4px);box-shadow:0 6px 22px rgba(0,0,0,.16)}
+/* Colourful school letters around the emblem. */
+.orbit-letter{position:absolute;display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(246,229,190,.35);border-radius:50%;background:#295a48;box-shadow:0 8px 24px rgba(0,0,0,.12);font:700 23px/1 "Fredoka","Arial Rounded MT Bold","Trebuchet MS",sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.35);animation:orbit-breathe 4.5s ease-in-out infinite}
+.orbit-letter-k{top:6%;left:30%;color:#ff7771;animation-delay:-.3s}
+.orbit-letter-a{top:23%;right:5%;color:#ffdc65;animation-delay:-1s}
+.orbit-letter-b{right:8%;bottom:17%;color:#a7d97a;animation-delay:-1.8s}
+.orbit-letter-i{bottom:5%;left:30%;color:#83d8ed;animation-delay:-2.6s}
+.orbit-letter-l{left:4%;top:39%;color:#d3a7eb;animation-delay:-3.4s}
+@media(max-width:700px){.orbit-letter{width:30px;height:30px;font-size:17px}}
+@media(prefers-reduced-motion:reduce){.orbit-letter{animation:none}}
+/* Evenly spaced letters orbit the school emblem. */
+.orbit-letters{position:absolute;inset:5%;border-radius:50%;animation:orbit-turn 90s linear infinite}
+.orbit-letters .orbit-letter{width:30px;height:30px;font-size:16px;transform:translate(-50%,-50%);animation:letter-float 7s ease-in-out infinite;right:auto;bottom:auto}
+.orbit-letter-k{left:50%;top:0}
+.orbit-letter-a{left:97.5%;top:34.5%}
+.orbit-letter-b{left:79.4%;top:90.5%}
+.orbit-letter-i{left:20.6%;top:90.5%}
+.orbit-letter-l{left:2.5%;top:34.5%}
+@keyframes letter-float{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@media(max-width:700px){.orbit-letters .orbit-letter{width:23px;height:23px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.orbit-letters,.orbit-letters .orbit-letter{animation:none}}
+/* Gentle scroll reveals across the page. */
+@keyframes section-arrive{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.motion-arrive{animation:section-arrive .85s cubic-bezier(.2,.7,.2,1) both}
+.learning-card.motion-arrive,.facilities-grid article.motion-arrive,.admission-steps article.motion-arrive{animation-duration:.75s}
+.motion-arrive:nth-child(2){animation-delay:.08s}
+.motion-arrive:nth-child(3){animation-delay:.16s}
+.motion-arrive:nth-child(4){animation-delay:.24s}
+.motion-arrive:nth-child(5){animation-delay:.32s}
+.motion-arrive:nth-child(6){animation-delay:.4s}
+.about-visual.motion-arrive{animation:visual-reveal 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes visual-reveal{from{opacity:0;clip-path:inset(0 8% 0 0 round 5px);transform:translateY(16px)}to{opacity:1;clip-path:inset(0 0 0 0 round 5px);transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.motion-arrive,.about-visual.motion-arrive{animation:none!important;clip-path:none}}
+/* A subtle gold-tipped cursor for precise desktop pointers. */
+@media(hover:hover) and (pointer:fine){
+  body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32' viewBox='0 0 28 32'%3E%3Cpath d='M4 3v22l5.6-5.5 4.3 8.5 3.4-1.7-4.4-8.5 7.8-1.3L4 3Z' fill='%23143f35' stroke='%23fff8e7' stroke-width='1.7' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='7' r='3' fill='%23e7bd69'/%3E%3C/svg%3E") 4 3,auto}
+  a,button,summary,select,[role="button"]{cursor:pointer}
+  input,textarea{cursor:text}
+}
+/* Small fountain-pen nib inspired by the school emblem. */
+@media(hover:hover) and (pointer:fine){
+  body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='24' viewBox='0 0 20 24'%3E%3Cpath d='M10 1C9 5 7 8 5 11c2 3 2.2 5 2.3 7h5.4c.1-2 .3-4 2.3-7-2-3-4-6-5-10Z' fill='%23e2bf64' stroke='%230d3028' stroke-width='1' stroke-linejoin='round'/%3E%3Cpath d='M10 2v9' stroke='%230d3028' stroke-width='1'/%3E%3Ccircle cx='10' cy='11.5' r='1.2' fill='%230d3028'/%3E%3Cpath d='M7 18h6v3H7z' fill='%2312312a' stroke='%23fff8e7' stroke-width='.6'/%3E%3C/svg%3E") 10 1,auto}
+}
+/* Refined gold details on interactive elements. */
+@media(hover:hover) and (pointer:fine){
+  .button span,.nav-fees span{display:inline-block;transition:transform .25s ease}
+  .button:hover span,.nav-fees:hover span{transform:translate(3px,-3px)}
+  .facilities-grid article{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+  .facilities-grid article:hover{border-color:rgba(222,185,104,.85);box-shadow:0 16px 36px rgba(7,29,21,.16),0 0 0 1px rgba(222,185,104,.25)}
+}
+@media(prefers-reduced-motion:reduce){.button span,.nav-fees span{transition:none!important}.button:hover span,.nav-fees:hover span{transform:none}}
+/* Responsive safeguards for narrow screens and short viewports. */
+html,body{max-width:100%}
+.hero-copy,.section-head>*,.facilities-heading>*,.faq-layout>*,.contact-inner>*,.highlights-inner>div{min-width:0}
+.facilities-grid,.learning-grid,.admission-steps,.enquiry-form-grid{min-width:0}
+.enquiry-option>span:nth-child(2),.contact-details a{overflow-wrap:anywhere}
+@media(max-width:1000px){.nav-links{max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain}}
+@media(max-width:700px){.learning-orbit{max-width:45vw}.hero-actions{align-items:flex-start}.mobile-contact a{min-width:0}}
+@media(max-width:360px){.brand{gap:7px}.brand img{width:44px;height:44px}.brand strong{font-size:21px}.brand small{font-size:7px;letter-spacing:.08em}.topbar-inner>a{max-width:45%;line-height:1.35}.hero-school-name{font-size:clamp(48px,16vw,60px)}.hero-title-line{font-size:clamp(31px,9vw,36px)}.enquiry-form{padding:20px}.contact-details p{font-size:17px}.mobile-contact{gap:8px;padding-left:10px;padding-right:10px}}
