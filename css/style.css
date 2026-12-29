@@ -330,3 +330,21 @@
 .enquiry-form-grid input:focus,.enquiry-form-grid select:focus,.enquiry-form-grid textarea:focus{border-color:#59866b;background:#fff;box-shadow:0 0 0 3px rgba(89,134,107,.14)}
 @media(max-width:1000px){.nav-links{display:flex;visibility:hidden;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility .22s}.nav-links.open{visibility:visible;opacity:1;transform:translateY(0);pointer-events:auto}.menu-toggle span:not(.sr-only){transition:transform .22s ease}.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}.menu-toggle[aria-expanded="true"] span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}}
 @media(prefers-reduced-motion:reduce){.motion-arrive,.hero-school-type,.hero-title-line,.hero-lead,.hero-actions{animation:none!important}.hero::before{display:none}.about-visual img,.button,.enquiry-option,.header,.facility-symbol,.nav-links,.menu-toggle span{transition:none!important}.about-visual:hover img,.learning-card:hover{transform:none}}
+/* A short, non-blocking book-opening welcome. */
+.book-intro{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:#123b31;pointer-events:none;animation:intro-exit 2.4s ease both}
+.book-intro-content{text-align:center;color:#f9efd5}
+.book-intro-content p{font-family:"Fredoka","Trebuchet MS",sans-serif;font-size:clamp(14px,2.5vw,19px);letter-spacing:.04em;margin:27px 0 0;animation:intro-caption 2.4s ease both}
+.intro-book{position:relative;width:150px;height:105px;margin:auto;perspective:600px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.2))}
+.intro-page{position:absolute;top:0;width:50%;height:100%;background:#f8edce;border:4px solid #e8bd6c}
+.intro-page-left{left:0;border-radius:12px 3px 3px 12px;transform-origin:right center;animation:open-left 1.2s cubic-bezier(.2,.7,.2,1) both}
+.intro-page-right{right:0;border-radius:3px 12px 12px 3px;transform-origin:left center;animation:open-right 1.2s cubic-bezier(.2,.7,.2,1) both}
+.intro-page::after{content:"";position:absolute;inset:25px 12px auto;height:3px;border-radius:3px;background:#d2c4a3;box-shadow:0 12px #d2c4a3,0 24px #d2c4a3}
+.intro-book-spine{position:absolute;left:calc(50% - 2px);top:5px;bottom:5px;width:4px;background:#d6a957;border-radius:4px}
+.intro-stars{display:flex;justify-content:center;align-items:center;gap:38px;color:#eacb7f;font-size:22px;margin-bottom:24px;animation:intro-sparkle 1.4s ease both}
+.intro-stars span:nth-child(2){font-size:30px;color:#c7e0c8}
+@keyframes open-left{from{transform:rotateY(82deg)}to{transform:rotateY(-12deg)}}
+@keyframes open-right{from{transform:rotateY(-82deg)}to{transform:rotateY(12deg)}}
+@keyframes intro-sparkle{from{opacity:0;transform:translateY(8px) scale(.8)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes intro-caption{0%,15%{opacity:0;transform:translateY(8px)}35%,75%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+@keyframes intro-exit{0%,70%{opacity:1;visibility:visible}99%{opacity:0;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.book-intro{display:none}}
